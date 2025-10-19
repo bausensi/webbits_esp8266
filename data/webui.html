@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <title>WebBits ESP8266</title>
+  <style>
+    * {
+      font-family: 'Roboto', 'Arial';
+      zoom: 110%;
+    }
+    .checkstrip li {
+      display: inline-block;
+      list-style-type: none;
+    }
+    .off {
+      background-color: black;
+      color: white;
+    }
+    .on {
+      background-color: red;
+      color: black;
+    }
+  </style>
+  <script src="/logic.js"></script>
+
+</head>
+<body>
+  <h1>Señales digitales</h1>
+  <p>2 canales configurables para ESP8266 🛜</p>
+  <h3>Canal 0: GPIO D0-D3</h3>
+  <select id="menu0" onchange="showSection(0)">
+    <option value="off">Apagado</option>
+    <option value="indep">Independiente</option>
+    <option value="counter">Contador</option>
+  </select>
+
+  <div id="off0" class="section">
+    <p>Canal apagado</p>
+  </div>
+  <div id="indep0" class="section">
+    <p>Entradas independientes:</p>
+    <div class="checkstrip">
+      <li id="0g3" class="off" onclick="onIndepClick(0, 3)">Bit 3</li>
+      <li id="0g2" class="off" onclick="onIndepClick(0, 2)">Bit 2</li>
+      <li id="0g1" class="off" onclick="onIndepClick(0, 1)">Bit 1</li>
+      <li id="0g0" class="off" onclick="onIndepClick(0, 0)">Bit 0</li>
+    </div>
+  </div>
+  <div id="counter0" class="section">
+    <p>1: Periodo en ms, 2: Valor 4 bits</p>
+    <div class="checkstrip">
+       <input  id="display0" type="number" value="0" disabled="true">
+       <button id="trigger0" type="button" onclick="onCounterTrigger(0)">⏯</button>
+       <button id="reset0" type="button" onclick="onCounterReset(0)">⏹</button>
+       </div>
+    <div class="checkstrip">
+       <input  id="interval0" type="number" value="1000" onchange="onUpdateInterval(0)">
+    </div>
+  </div>
+  
+  <h3>Canal 1: GPIO D4-D7</h3>
+  <select id="menu1" onchange="showSection(1)">
+    <option value="off">Apagado</option>
+    <option value="indep">Independiente</option>
+    <option value="counter">Contador</option>
+  </select>
+  
+  <div id="off1" class="section">
+    <p>Canal apagado</p>
+  </div>
+  <div id="indep1" class="section">
+    <p>Entradas independientes:</p>
+    <div class="checkstrip">
+      <li id="1g3" class="off" onclick="onIndepClick(1, 3)">Bit 3</li>
+      <li id="1g2" class="off" onclick="onIndepClick(1, 2)">Bit 2</li>
+      <li id="1g1" class="off" onclick="onIndepClick(1, 1)">Bit 1</li>
+      <li id="1g0" class="off" onclick="onIndepClick(1, 0)">Bit 0</li>
+    </div>
+  </div>
+  <div id="counter1" class="section">
+    <p>1: Periodo en ms, 2: Valor 4 bits</p>
+    <div class="checkstrip">
+       <input  id="display1" type="number" value="0" disabled="true">
+       <button id="trigger1" type="button" onclick="onCounterTrigger(1)">⏯</button>
+       <button id="reset1" type="button" onclick="onCounterReset(1)">⏹</button>
+    </div>
+    <div class="checkstrip">
+       <input  id="interval1" type="number" value="1000" onchange="onUpdateInterval(1)">
+    </div>
+  </div>
+  <p>
+    Hecho con 💜 por Benjamín Ausensi
+  </p>
+</body>
